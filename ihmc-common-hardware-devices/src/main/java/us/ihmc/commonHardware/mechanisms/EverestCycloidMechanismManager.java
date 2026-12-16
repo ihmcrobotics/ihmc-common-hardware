@@ -1,7 +1,6 @@
 package us.ihmc.commonHardware.mechanisms;
 
 import gnu.trove.map.hash.TObjectDoubleHashMap;
-import us.ihmc.commons.AngleTools;
 import us.ihmc.commons.InterpolationTools;
 import us.ihmc.commonHardware.devices.etherCATDevices.novanta.YoEverestMotorController;
 import us.ihmc.commons.MathTools;
@@ -78,7 +77,7 @@ public class EverestCycloidMechanismManager implements MechanismManagerInterface
    private double externallyRequestedMasterGain = 0.0;
    private final RateLimitedYoVariable masterGain;
 
-   private DoubleProvider temperatureProvider = this::getTwitterAnalogTemperatureReading;
+   private DoubleProvider temperatureProvider = this::getEverestAnalogTemperatureReading;
    private final YoBoolean isStatorAboveShutDownTemperature;
    private final YoBoolean isStatorAboveRecommendedTemperature;
 
@@ -593,7 +592,7 @@ public class EverestCycloidMechanismManager implements MechanismManagerInterface
    /**
     * @return The measured temperature of the cycloid in deg Celsius
     */
-   public double getTwitterAnalogTemperatureReading()
+   public double getEverestAnalogTemperatureReading()
    {
       return everestMotorController.getMotorTemperature();
    }

@@ -28,8 +28,8 @@ public class YoEverestMotorController
    private final YoBoolean DRIVE_FAULTED;
    private final YoBoolean UNDER_VOLTAGE;
    private final YoBoolean OVER_VOLTAGE;
-   private final YoBoolean STO_DISABLED;
-   private final YoBoolean CURRENT_SHORT;
+   private final YoBoolean STO_ENABLED; //STO Enabled faults rather than disabled
+   private final YoBoolean OVER_CURRENT; //Over Current
    private final YoBoolean OVER_TEMPERATURE;
    private final YoBoolean MOTOR_FAULT;
 
@@ -173,8 +173,8 @@ public class YoEverestMotorController
       DRIVE_FAULTED = new YoBoolean(prefix + "_DRIVE_FAULTED", registry);
       UNDER_VOLTAGE = new YoBoolean(prefix + "_UNDER_VOLTAGE", registry);
       OVER_VOLTAGE =  new YoBoolean(prefix + "_OVER_VOLTAGE", registry);
-      STO_DISABLED = new YoBoolean(prefix + "_STO_DISABLED", registry);
-      CURRENT_SHORT = new YoBoolean(prefix + "_CURRENT_SHORT", registry);
+      STO_ENABLED = new YoBoolean(prefix + "_STO_ENABLED", registry);
+      OVER_CURRENT = new YoBoolean(prefix + "_OVER_CURRENT", registry);
       OVER_TEMPERATURE = new YoBoolean(prefix + "_OVER_TEMPERATURE", registry);
       MOTOR_FAULT = new YoBoolean(prefix + "_MOTOR_FAULT", registry);
 
@@ -373,9 +373,9 @@ public class YoEverestMotorController
             LogTools.error(getName() + " faulted due to over voltage, bus voltage rose to " + busVoltage.getValue());
       });
 
-      CURRENT_SHORT.addListener(s ->
+      OVER_CURRENT.addListener(s ->
       {
-         if (CURRENT_SHORT.getBooleanValue() && !isMotorFaulted())
+         if (OVER_CURRENT.getBooleanValue() && !isMotorFaulted())
             LogTools.error(getName() + " faulted due to current short");
       });
 
@@ -385,9 +385,9 @@ public class YoEverestMotorController
             LogTools.error(getName() + " faulted due to drive overheating at " + measuredTemperature.getValue());
       });
 
-      STO_DISABLED.addListener(s ->
+      STO_ENABLED.addListener(s ->
       {
-         if (STO_DISABLED.getBooleanValue() && !DRIVE_FAULTED.getBooleanValue())
+         if (STO_ENABLED.getBooleanValue() && !DRIVE_FAULTED.getBooleanValue())
             LogTools.error(getName() + " faulted due to STO being disabled");
       });
    }
@@ -399,8 +399,8 @@ public class YoEverestMotorController
       DRIVE_FAULTED.set(false);
       UNDER_VOLTAGE.set(false);
       OVER_VOLTAGE.set(false);
-      STO_DISABLED.set(false);
-      CURRENT_SHORT.set(false);
+      STO_ENABLED.set(false);
+      OVER_CURRENT.set(false);
       OVER_TEMPERATURE.set(false);
       inputEncoderStatusManager.clearErrors();
       outputEncoderStatusManager.clearErrors();
@@ -522,10 +522,12 @@ public class YoEverestMotorController
 
    public void setEnableCompensationCurrents(boolean enableCompensationCurrents){
       this.enableCompensationCurrents.set(enableCompensationCurrents);
+      //TODO Determine if useful, if not remove
    }
 
    public boolean isEnableCompensationCurrents(){
       return this.enableCompensationCurrents.getBooleanValue();
+      //TODO Determine if useful, if not remove
    }
 
    public double getMaxActuatorTorque(){
@@ -562,6 +564,7 @@ public class YoEverestMotorController
 
    public double getMotorVelocityBreakFrequency(){
       return this.motorVelocityBreakFrequency.getValue();
+      //TODO Determine if useful, if not remove
    }
 
    public void setMaxPositionFeedbackError(double error){
