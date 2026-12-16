@@ -28,8 +28,8 @@ public class YoEverestMotorController
    private final YoBoolean DRIVE_FAULTED;
    private final YoBoolean UNDER_VOLTAGE;
    private final YoBoolean OVER_VOLTAGE;
-   private final YoBoolean STO_ENABLED; //STO Enabled faults rather than disabled
-   private final YoBoolean OVER_CURRENT; //Over Current
+   private final YoBoolean STO_ENABLED;
+   private final YoBoolean OVER_CURRENT;
    private final YoBoolean OVER_TEMPERATURE;
    private final YoBoolean MOTOR_FAULT;
 
